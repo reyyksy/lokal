@@ -1,0 +1,37 @@
+[package]
+name = "lokal"
+version = "1.0.0"
+edition = "2021"
+description = "Cross-platform LAN file sharing server with web file explorer (Rust edition)"
+
+[[bin]]
+name = "lokal-server"
+path = "src/main.rs"
+
+[[bin]]
+name = "manage-account"
+path = "src/bin/manage_account.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio", "http1", "server"] }
+http-body-util = "0.1"
+bytes = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+scrypt = "0.11"
+rand = "0.8"
+hex = "0.4"
+chrono = { version = "0.4", features = ["clock"] }
+percent-encoding = "2"
+walkdir = "2"
+dashmap = "6"
+subtle = "2"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
